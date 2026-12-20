@@ -58,6 +58,15 @@ struct CoordinateControlBar: View {
                 GradientColorPickerPopover(theme: $theme)
             }
 
+            // Small chat-style window (placeholder: input + send, no functionality yet)
+            CircularIconButton(
+                help: "Open chat window",
+                action: { ChatWindowManager.shared.toggle() }
+            ) {
+                Image(systemName: "message.fill")
+                    .foregroundColor(.primary)
+            }
+
             CircularIconButton(
                 help: "Run functioners",
                 action: { showFunctionerPopover.toggle() }
